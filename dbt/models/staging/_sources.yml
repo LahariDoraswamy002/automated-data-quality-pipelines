@@ -1,0 +1,86 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Landing zone for raw CSVs loaded from the source systems.
+    schema: raw
+    tables:
+      - name: members
+        description: Member master, one row per member.
+        columns:
+          - name: member_id
+            description: Stable member identifier.
+            tests:
+              - not_null
+              - unique:
+                  config:
+                    severity: warn
+          - name: age
+            description: Age in years.
+          - name: sex
+            tests:
+              - accepted_values:
+                  values: ['F', 'M']
+                  quote: true
+                  config:
+                    severity: warn
+          - name: region
+          - name: line_of_business
+          - name: enrollment_start
+          - name: enrollment_end
+          - name: email
+      - name: providers
+        columns:
+          - name: provider_id
+            tests:
+              - not_null
+              - unique
+          - name: specialty
+          - name: region
+          - name: quality_tier
+      - name: claims
+        columns:
+          - name: claim_id
+            tests:
+              - not_null
+              - unique
+          - name: member_id
+            tests:
+              - not_null
+              - relationships:
+                  to: source('raw', 'members')
+                  field: member_id
+                  config:
+                    severity: warn
+          - name: provider_id
+            tests:
+              - relationships:
+                  to: source('raw', 'providers')
+                  field: provider_id
+                  config:
+                    severity: warn
+          - name: paid_amount
+          - name: billed_amount
+          - name: claim_type
+            tests:
+              - accepted_values:
+                  values: ['Medical', 'Pharmacy']
+                  config:
+                    severity: warn
+      - name: encounters
+        columns:
+          - name: encounter_id
+            tests:
+              - not_null
+              - unique
+          - name: member_id
+            tests:
+              - not_null
+          - name: provider_id
+          - name: encounter_type
+            tests:
+              - accepted_values:
+                  values: ['ED', 'Inpatient', 'Outpatient', 'PCP', 'Specialist']
+                  config:
+                    severity: warn
+          - name: los_days

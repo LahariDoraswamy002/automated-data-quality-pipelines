@@ -1,0 +1,40 @@
+name: 'dq_pipelines'
+version: '1.0.0'
+config-version: 2
+
+profile: 'dq_pipelines'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  fresh_hours_warn: 24
+  fresh_hours_error: 72
+  max_future_tolerance_days: 1
+
+models:
+  dq_pipelines:
+    +persist_docs:
+      relation: true
+      columns: true
+    staging:
+      +schema: staging
+      +materialized: table
+      +tags: ["staging"]
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+      +tags: ["intermediate"]
+    marts:
+      +schema: marts
+      +materialized: table
+      +tags: ["marts"]

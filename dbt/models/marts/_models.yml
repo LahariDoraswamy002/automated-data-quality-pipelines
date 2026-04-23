@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_member
+    description: Conformed member dimension for BI and reporting.
+    columns:
+      - name: member_id
+        tests: [not_null, unique]
+      - name: age_band
+        tests:
+          - accepted_values:
+              values: ['0_17', '18_34', '35_49', '50_64', '65_plus']
+      - name: enrollment_start
+      - name: enrollment_end
+
+  - name: dim_provider
+    columns:
+      - name: provider_id
+        tests: [not_null, unique]
+
+  - name: fct_member_month
+    description: |
+      One row per member per month. Primary BI fact table, joins to dim_member
+      and is the basis of every downstream utilization and cost metric.
+    columns:
+      - name: member_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_member')
+              field: member_id
+      - name: year_month
+        tests: [not_null]
+      - name: total_paid
+      - name: medical_paid
+      - name: ed_visits
+
+  - name: fct_utilization
+    columns:
+      - name: year_month
+        tests: [not_null]
+      - name: region
+        tests: [not_null]
+      - name: line_of_business
+        tests: [not_null]
+      - name: pmpm

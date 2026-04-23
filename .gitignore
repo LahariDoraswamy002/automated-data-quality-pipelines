@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+.env.local
+
+# Data artifacts
+data/raw/*.csv
+data/warehouse/*.duckdb
+data/warehouse/*.duckdb.wal
+!data/raw/.gitkeep
+!data/warehouse/.gitkeep
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+
+# Great Expectations runtime
+great_expectations/uncommitted/
+!great_expectations/uncommitted/.gitkeep
+great_expectations/checkpoints/*.result.json
+
+# Airflow
+airflow/logs/
+airflow/airflow.db
+airflow/airflow.cfg
+airflow/standalone_admin_password.txt
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Reports runtime
+reports/*.html
+reports/*.json
+!reports/.gitkeep

@@ -1,0 +1,46 @@
+{
+  "name": "daily_dq_pipeline",
+  "email_notifications": {
+    "on_failure": ["data_platform@example.com"],
+    "no_alert_for_skipped_runs": true
+  },
+  "tasks": [
+    {
+      "task_key": "bronze_ingest",
+      "notebook_task": {
+        "notebook_path": "/Repos/analytics/dq_pipelines/databricks/notebooks/01_bronze_ingest"
+      },
+      "job_cluster_key": "dq_cluster"
+    },
+    {
+      "task_key": "silver_transform",
+      "depends_on": [{ "task_key": "bronze_ingest" }],
+      "notebook_task": {
+        "notebook_path": "/Repos/analytics/dq_pipelines/databricks/notebooks/02_silver_transform"
+      },
+      "job_cluster_key": "dq_cluster"
+    },
+    {
+      "task_key": "gold_publish_and_dq_gate",
+      "depends_on": [{ "task_key": "silver_transform" }],
+      "notebook_task": {
+        "notebook_path": "/Repos/analytics/dq_pipelines/databricks/notebooks/03_gold_publish"
+      },
+      "job_cluster_key": "dq_cluster"
+    }
+  ],
+  "job_clusters": [
+    {
+      "job_cluster_key": "dq_cluster",
+      "new_cluster": {
+        "spark_version": "14.3.x-scala2.12",
+        "node_type_id": "Standard_DS3_v2",
+        "num_workers": 2,
+        "spark_conf": { "spark.databricks.delta.preview.enabled": "true" }
+      }
+    }
+  ],
+  "schedule": { "quartz_cron_expression": "0 0 6 * * ?", "timezone_id": "UTC", "pause_status": "UNPAUSED" },
+  "timeout_seconds": 3600,
+  "max_concurrent_runs": 1
+}

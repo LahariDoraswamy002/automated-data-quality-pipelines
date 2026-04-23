@@ -1,0 +1,20 @@
+name: post_dbt_checkpoint
+config_version: 1.0
+class_name: Checkpoint
+run_name_template: "%Y%m%d-%H%M%S-post-dbt"
+action_list:
+  - name: store_validation_result
+    action: { class_name: StoreValidationResultAction }
+  - name: update_data_docs
+    action: { class_name: UpdateDataDocsAction }
+
+validations:
+  - batch_request:
+      datasource_name: duckdb_warehouse
+      data_connector_name: default_runtime_data_connector
+      data_asset_name: analytics_marts.fct_member_month
+      runtime_parameters:
+        query: "SELECT * FROM analytics_marts.fct_member_month"
+      batch_identifiers:
+        default_identifier_name: default
+    expectation_suite_name: mart_fct_member_month

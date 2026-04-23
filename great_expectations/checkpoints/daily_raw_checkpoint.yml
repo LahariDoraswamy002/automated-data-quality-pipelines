@@ -1,0 +1,54 @@
+# Great Expectations Checkpoint
+# This is the source of truth config when using a full GE data context.
+# The lightweight Python runner at src/quality/run_expectations.py mirrors this.
+
+name: daily_raw_checkpoint
+config_version: 1.0
+template_name:
+module_name: great_expectations.checkpoint
+class_name: Checkpoint
+run_name_template: "%Y%m%d-%H%M%S-daily-raw"
+expectation_suite_name:
+batch_request:
+action_list:
+  - name: store_validation_result
+    action:
+      class_name: StoreValidationResultAction
+  - name: update_data_docs
+    action:
+      class_name: UpdateDataDocsAction
+      site_names: []
+
+evaluation_parameters: {}
+runtime_configuration: {}
+
+validations:
+  - batch_request:
+      datasource_name: duckdb_warehouse
+      data_connector_name: default_runtime_data_connector
+      data_asset_name: raw.members
+      runtime_parameters:
+        query: "SELECT * FROM raw.members"
+      batch_identifiers:
+        default_identifier_name: default
+    expectation_suite_name: raw_members
+
+  - batch_request:
+      datasource_name: duckdb_warehouse
+      data_connector_name: default_runtime_data_connector
+      data_asset_name: raw.claims
+      runtime_parameters:
+        query: "SELECT * FROM raw.claims"
+      batch_identifiers:
+        default_identifier_name: default
+    expectation_suite_name: raw_claims
+
+  - batch_request:
+      datasource_name: duckdb_warehouse
+      data_connector_name: default_runtime_data_connector
+      data_asset_name: raw.encounters
+      runtime_parameters:
+        query: "SELECT * FROM raw.encounters"
+      batch_identifiers:
+        default_identifier_name: default
+    expectation_suite_name: raw_encounters

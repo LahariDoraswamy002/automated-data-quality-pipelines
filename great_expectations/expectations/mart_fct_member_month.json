@@ -1,0 +1,21 @@
+{
+  "expectation_suite_name": "mart_fct_member_month",
+  "expectations": [
+    { "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": { "min_value": 10000 } },
+    { "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "member_id" } },
+    { "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "year_month" } },
+    { "expectation_type": "expect_column_values_to_match_regex",
+      "kwargs": { "column": "year_month", "regex": "^[0-9]{4}-[0-9]{2}$" } },
+    { "expectation_type": "expect_compound_columns_to_be_unique",
+      "kwargs": { "column_list": ["member_id", "year_month"] } },
+    { "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "total_paid", "min_value": 0 } },
+    { "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "ed_visits", "min_value": 0, "max_value": 50 } },
+    { "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "ip_admits", "min_value": 0, "max_value": 30 } }
+  ]
+}

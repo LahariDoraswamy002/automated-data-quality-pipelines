@@ -1,0 +1,24 @@
+# Core
+duckdb>=0.10
+pandas>=2.1
+numpy>=1.26
+pyyaml>=6.0
+python-dotenv>=1.0
+requests>=2.31
+
+# Warehouse + transformations
+dbt-core>=1.7
+dbt-duckdb>=1.7
+
+# Data quality
+great_expectations>=0.18
+
+# Orchestration (optional local dev)
+apache-airflow>=2.8
+
+# Databricks (optional, for remote jobs)
+databricks-sdk>=0.18
+
+# Observability helpers
+rich>=13.7
+pytest>=8.0

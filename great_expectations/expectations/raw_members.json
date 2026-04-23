@@ -1,0 +1,29 @@
+{
+  "expectation_suite_name": "raw_members",
+  "ge_cloud_id": null,
+  "meta": { "great_expectations_version": "0.18.0" },
+  "expectations": [
+    { "expectation_type": "expect_table_row_count_to_be_between",
+      "kwargs": { "min_value": 1000, "max_value": 200000 } },
+    { "expectation_type": "expect_column_to_exist",
+      "kwargs": { "column": "member_id" } },
+    { "expectation_type": "expect_column_values_to_not_be_null",
+      "kwargs": { "column": "member_id" } },
+    { "expectation_type": "expect_column_values_to_match_regex",
+      "kwargs": { "column": "member_id", "regex": "^M\\d{7}$" } },
+    { "expectation_type": "expect_column_values_to_be_between",
+      "kwargs": { "column": "age", "min_value": 0, "max_value": 105, "mostly": 0.98 } },
+    { "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": { "column": "sex", "value_set": ["F", "M"], "mostly": 0.98 } },
+    { "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": { "column": "region",
+                  "value_set": ["Northeast", "Midwest", "South", "West"],
+                  "mostly": 0.97 } },
+    { "expectation_type": "expect_column_values_to_be_in_set",
+      "kwargs": { "column": "line_of_business",
+                  "value_set": ["Commercial", "Medicare", "Medicaid", "Dual_Eligible"],
+                  "mostly": 0.98 } },
+    { "expectation_type": "expect_column_values_to_match_regex",
+      "kwargs": { "column": "email", "regex": ".+@.+\\..+", "mostly": 0.97 } }
+  ]
+}

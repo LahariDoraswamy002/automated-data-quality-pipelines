@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: stg_members
+    description: |
+      Cleansed member master. Applies range checks on age, whitelists sex,
+      region, and line of business, and deduplicates on member_id using the
+      latest enrollment start as the survivor.
+    columns:
+      - name: member_id
+        description: Stable member identifier.
+        tests:
+          - not_null
+          - unique
+      - name: age
+        description: Age in years, null if out of the 0 to 105 range.
+      - name: sex
+        tests:
+          - accepted_values:
+              values: ['F', 'M']
+      - name: region
+        tests:
+          - accepted_values:
+              values: ['Northeast', 'Midwest', 'South', 'West']
+      - name: line_of_business
+        tests:
+          - accepted_values:
+              values: ['Commercial', 'Medicare', 'Medicaid', 'Dual_Eligible']
+      - name: enrollment_start
+      - name: enrollment_end
+      - name: email
+
+  - name: stg_providers
+    columns:
+      - name: provider_id
+        tests: [not_null, unique]
+      - name: specialty
+      - name: region
+      - name: quality_tier
+
+  - name: stg_claims
+    columns:
+      - name: claim_id
+        tests: [not_null, unique]
+      - name: member_id
+        tests: [not_null]
+      - name: provider_id
+      - name: paid_amount
+      - name: billed_amount
+      - name: claim_type
+        tests:
+          - accepted_values:
+              values: ['Medical', 'Pharmacy']
+
+  - name: stg_encounters
+    columns:
+      - name: encounter_id
+        tests: [not_null, unique]
+      - name: member_id
+        tests: [not_null]
+      - name: encounter_type
+        tests:
+          - accepted_values:
+              values: ['ED', 'Inpatient', 'Outpatient', 'PCP', 'Specialist']
+      - name: los_days
